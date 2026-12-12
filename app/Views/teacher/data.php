@@ -29,17 +29,17 @@
                             <ul class="list-inline list-inline-pipe">
                                 <?php if ($dt['phone'] != null) : ?>
                                     <li>
-                                        <a href="tel:+255<?= $dt['phone'] ?>" class="btn btn-primary btn-sm round" target="_blank">
+                                        <a href="tel:+<?= $dt['phone'] ?>" class="btn btn-primary btn-sm round" target="_blank">
                                             <i class="icon-call-out"></i>
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="https://wa.me/255<?= str_replace(' ', '', $dt['phone']) ?>" class="btn btn-success btn-sm round" target="_blank">
+                                        <a href="https://wa.me/<?= str_replace(' ', '', $dt['phone']) ?>" class="btn btn-success btn-sm round" target="_blank">
                                             <i class="la la-whatsapp"></i>
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="sms:+255<?= str_replace(' ', '', $dt['phone']) ?>" class="btn btn-pink btn-sm round" target="_blank">
+                                        <a href="sms:+<?= str_replace(' ', '', $dt['phone']) ?>" class="btn btn-pink btn-sm round" target="_blank">
                                             <i class="ft ft-navigation"></i>
                                         </a>
                                     </li>
