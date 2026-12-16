@@ -1,9 +1,18 @@
 <?php
+
+use App\Models\Setting;
+
 if (session('lang') != 'ar') {
     $name = $student['name'] . ' ' . $student['mname'] . ' ' . $student['lname'];
 } else {
     $name = $student['name_ar'] . ' ' . $student['mname_ar'] . ' ' . $student['lname_ar'];
 }
+$set = new Setting();
+
+$markaz = $set->where('name', 'name')->first();
+$colour = $set->where('name', 'colour')->first();
+$location = $set->where('name', 'location')->first();
+$logo = $set->where('name', 'logo')->first();
 ?>
 <!DOCTYPE html>
 <html class="loading" lang="<?= session('lang') ?>" data-textdirection="<?= session('lang') != 'ar' ? 'ltr' : 'rtl' ?>">
@@ -138,7 +147,11 @@ if (session('lang') != 'ar') {
                     </h4>
                 </div>
                 <div class="logo-box">
-                    <img alt="logo" src="<?= base_url(session('logo')) ?>" height="90px">
+                    <?php if (file_exists($logo['link'])) : ?>
+                        <img src="<?= base_url($logo['link']) ?>" alt="logo" height="90" />
+                    <?php else : ?>
+                        <img src="<?= base_url('app-assets/images/logo/logo.png') ?>" alt="logo" height="150" />
+                    <?php endif ?>
                 </div>
                 <div class="contact-info" dir="ltr">
                     <h4 style="color: <?= session('colour')['value'] ?>;"><?= session('markaz')['value'] ?><br>

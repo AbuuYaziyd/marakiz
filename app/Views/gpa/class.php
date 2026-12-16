@@ -1,3 +1,14 @@
+<?php
+
+use App\Models\Setting;
+
+$set = new Setting();
+
+$markaz = $set->where('name', 'name')->first();
+$colour = $set->where('name', 'colour')->first();
+$location = $set->where('name', 'location')->first();
+$logo = $set->where('name', 'logo')->first();
+?>
 <!DOCTYPE html>
 <html class="loading" lang="<?= session('lang') ?>" data-textdirection="<?= session('lang') != 'ar' ? 'ltr' : 'rtl' ?>">
 
@@ -107,7 +118,11 @@
                                             </div>
                                         </div>
 
-                                        <img src="<?= base_url('app-assets/images/logo/logo.png') ?>" alt="logo" height="150" />
+                                        <?php if (file_exists($logo['link'])) : ?>
+                                            <img src="<?= base_url($logo['link']) ?>" alt="logo" height="150" />
+                                        <?php else : ?>
+                                            <img src="<?= base_url('app-assets/images/logo/logo.png') ?>" alt="logo" height="150" />
+                                        <?php endif ?>
 
                                         <div class="header-section right">
                                             <div class="school-info">
