@@ -118,7 +118,11 @@ $logo = $set->where('name', 'logo')->first();
                                             </div>
                                         </div>
 
-                                        <img src="<?= base_url('app-assets/images/logo/logo.png') ?>" alt="logo" height="150" />
+                                        <?php if (file_exists($logo['link'])) : ?>
+                                            <img src="<?= base_url($logo['link']) ?>" alt="logo" height="150" />
+                                        <?php else : ?>
+                                            <img src="<?= base_url('app-assets/images/logo/logo.png') ?>" alt="logo" height="150" />
+                                        <?php endif ?>
 
                                         <div class="header-section right">
                                             <div class="school-info">
