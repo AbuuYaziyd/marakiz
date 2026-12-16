@@ -2,9 +2,6 @@
 
 use App\Models\Setting;
 
-
-use App\Models\Setting;
-
 if (session('lang') != 'ar') {
     $name = $student['name'] . ' ' . $student['mname'] . ' ' . $student['lname'];
 } else {
