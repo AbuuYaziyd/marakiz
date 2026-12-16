@@ -2,11 +2,20 @@
 
 use App\Models\Setting;
 
+
+use App\Models\Setting;
+
 if (session('lang') != 'ar') {
     $name = $student['name'] . ' ' . $student['mname'] . ' ' . $student['lname'];
 } else {
     $name = $student['name_ar'] . ' ' . $student['mname_ar'] . ' ' . $student['lname_ar'];
 }
+$set = new Setting();
+
+$markaz = $set->where('name', 'name')->first();
+$colour = $set->where('name', 'colour')->first();
+$location = $set->where('name', 'location')->first();
+$logo = $set->where('name', 'logo')->first();
 $set = new Setting();
 
 $markaz = $set->where('name', 'name')->first();
