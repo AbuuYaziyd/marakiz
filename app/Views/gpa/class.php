@@ -126,8 +126,8 @@ $logo = $set->where('name', 'logo')->first();
 
                                         <div class="header-section right">
                                             <div class="school-info">
-                                                <span dir="rtl"><b><?= $name['extra'] ?></b></span><br>
-                                                <span dir="rtl"><b><?= session('location')['extra'] ?></b></span><br>
+                                                <span dir="rtl"><b><?= $name['value_ar'] ?></b></span><br>
+                                                <span dir="rtl"><b><?= session('location')['value_ar'] ?></b></span><br>
                                                 <span dir="rtl">اسم الفصل: <b><?= $course['name_ar'] ?></b></span><br>
                                                 <span dir="rtl">عدد الطلاب: <b><?= count($class_gpa) ?></b></span><br>
                                             </div>
