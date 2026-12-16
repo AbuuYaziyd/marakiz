@@ -20,7 +20,7 @@
                         <fieldset class="form-group">
                             <select class="custom-select" name="name">
                                 <?php for ($i = -1; $i < 4; $i++) : ?>
-                                    <option value="<?= $i ?>" <?= $i == 1 ? 'selected' : '' ?>><?= $hijri + $i ?> - <?= $year + $i ?></option>
+                                    <option value="<?= $hijri + $i ?>" <?= $i == 1 ? 'selected' : '' ?>><?= $hijri + $i ?> - <?= $year + $i ?></option>
                                 <?php endfor ?>
                             </select>
                         </fieldset>

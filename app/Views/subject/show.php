@@ -14,7 +14,7 @@
                     <?= form_open('subject/update') ?>
                     <div class="row mx-1">
                         <div class="col-md-6">
-                            <label for=""><b><?= lang('app.className') ?></b></label>
+                            <label for=""><b><?= lang('app.subjectName') ?></b></label>
                             <?php if ($validation->getError('name')) : ?>
                                 <span class="badge badge-danger"> <?= $errors = $validation->getError('name') ?></span>
                             <?php endif ?>
@@ -23,7 +23,7 @@
                             </fieldset>
                         </div>
                         <div class="col-md-6">
-                            <label for=""><b><?= lang('app.className_ar') ?></b></label>
+                            <label for=""><b><?= lang('app.subjectName_ar') ?></b></label>
                             <?php if ($validation->getError('name_ar')) : ?>
                                 <span class="badge badge-danger"> <?= $errors = $validation->getError('name_ar') ?></span>
                             <?php endif ?>
@@ -57,7 +57,7 @@
                     <input type="hidden" name="course_id" value="<?= $sub['course_id'] ?>">
                     <div class="row mx-1">
                         <div class="col-md-12">
-                            <button type="submit" class="btn btn-block btn-lg btn-primary mb-2"><?= lang('app.edit') ?></button>
+                            <button type="submit" class="btn btn-block btn-lg btn-primary mb-2"><?= lang('app.submit') ?></button>
                         </div>
                     </div>
                     </form>

@@ -67,7 +67,7 @@ class YearController extends BaseController
 
     public function create()
     {
-        // dd($this->request->getVar(''));
+        // dd($this->request->getVar());
         helper('form');
 
         $act = new ActivityLog();
@@ -90,7 +90,8 @@ class YearController extends BaseController
             $hjr = new Hijri;
 
             $data['title'] = lang('app.acYear');
-            $data['year'] = $hjr->strToHijri(date('Y-m-d'), "Y", session('lang'));
+            $data['year'] = date('Y');
+            $data['hijri'] = $hjr->strToHijri(date('Y-m-d'), "Y", session('lang'));
             $data['validation'] = $this->validator;
             
             echo view('year/add', $data);
@@ -98,18 +99,14 @@ class YearController extends BaseController
 
             $year = new Year();
 
-            $data = [
-                'name' => $this->request->getVar('name'),
-            ];
+            $data = ['name' => $this->request->getVar('name')];
+            // dd($data);
 
-            // dd($ok);
-            $ok = $year->save($data);
+            $year->save($data);
 
             $act->addActivity(session('id'), 'Create New Academic Year', 'New Academic Year was Created Successfully!');
 
-            if ($ok) {
-                return redirect()->to('year')->with('type', 'success')->with('text', lang('app.successfully'))->with('title', lang('app.done'));
-            }
+            return redirect()->to('year')->with('type', 'success')->with('text', lang('app.successfully'))->with('title', lang('app.done'));
         }
     }
 
