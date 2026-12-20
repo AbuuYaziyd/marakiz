@@ -656,6 +656,7 @@ class ResultController extends BaseController
 
         $data['title'] = lang('app.results');
         $data['results'] =  $res->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
+        $data['gpa'] = $gpa->where(['student_id' => $usr, 'course_id' => $cls])->first();
         $data['user'] = $user->find($usr);
         $data['class'] = $class;
         $data['r'] = $res;

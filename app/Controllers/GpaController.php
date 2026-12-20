@@ -168,12 +168,12 @@ class GpaController extends BaseController
 
     public function gpa()
     {
+        // dd($this->request->getVar());
+
         $sub = new Subject();
         $res = new Result();
         $gpa = new Gpa();
         $act = new ActivityLog();
-
-        // dd($this->request->getVar());
 
         $course_id = $this->request->getVar('course_id');
         $user_id = $this->request->getVar('user_id');
@@ -187,13 +187,23 @@ class GpaController extends BaseController
         // dd($student_results, $subjects);
 
         // Total Marks
-        $marks = $gpa->sum($user_id, $course_id)['sum'];
+        $course = $res->where(['student_id' => $user_id, 'course_id' => $course_id])->selectSum('course')->get()->getRow()->course;
+        $final = $res->where(['student_id' => $user_id, 'course_id' => $course_id])->selectSum('final')->get()->getRow()->final;
+        $marks = $course + $final;
+        // dd($marks, $course, $final);
 
         // Calculate GPA
-        $muadala = ($marks / (($subjects) * 100)) * 100;
+        $muadala_crs = round((($course / (($subjects) * 100)) * 100), 2);
+        $muadala_fnl = round((($final / (($subjects) * 100)) * 100), 2);
+        $muadala = round((($marks / (($subjects) * 100)) * 100), 2);
+        // dd($muadala, $muadala_crs, $muadala_fnl);
 
         $data = [
-            $exam . '_marks' => $marks,
+            'course_marks' => $course,
+            'course_gpa' => $muadala_crs,
+            'final_marks' => $final,
+            'final_gpa' => $muadala_fnl,
+            'marks' => $marks,
             'gpa' => $muadala,
         ];
         // dd($data);
@@ -201,18 +211,44 @@ class GpaController extends BaseController
         $gpa->update($gpa_id, $data);
 
         foreach ($student_results as $r) {
-            $dt = [$exam . '_status' => 'gpa'];
+            $dt = [
+                'course_status' => 'gpa',
+                'final_status' => 'gpa',
+            ];
             $res->update($r['id'], $dt);
         }
 
-        $gpas = $gpa->where(['course_id' => $course_id, 'year_id' => $year_id])->orderBy($exam . '_marks', 'desc')->findAll();
-        foreach ($gpas as $key => $gp) {
-            $data = [
-                $exam . '_position' => $key + 1,
-            ];
+        $pos_crs = $gpa->where(['course_id' => $course_id, 'year_id' => $year_id])->orderBy('course_marks', 'desc')->findAll();
+        foreach ($pos_crs as $kc => $gpc) {
+            $data = ['course_position' => $kc + 1];
+            $gpa->update($gpc['id'], $data);
+        }
+        // dd($gpas, $data);
+
+        $pos_fnl = $gpa->where(['course_id' => $course_id, 'year_id' => $year_id])->orderBy('final_marks', 'desc')->findAll();
+        foreach ($pos_fnl as $kf => $gpf) {
+            $data = ['final_position' => $kf + 1];
+            $gpa->update($gpf['id'], $data);
+        }
+        // dd($gpas, $data);
+
+        $pos_all = $gpa->where(['course_id' => $course_id, 'year_id' => $year_id])->orderBy('marks', 'desc')->findAll();
+        foreach ($pos_all as $key => $gp) {
+            $data = ['position' => $key + 1];
             $gpa->update($gp['id'], $data);
         }
         // dd($gpas, $data);
+
+        $course = $res->where(['student_id' => $user_id, 'course_id' => $course_id])->findAll();
+        foreach ($course as $key => $cr) {
+            $data = ['course_status' => 'gpa'];
+            $res->update($cr['id'], $data);
+        }
+        $final = $res->where(['student_id' => $user_id, 'course_id' => $course_id])->findAll();
+        foreach ($final as $key => $fn) {
+            $data = ['final_status' => 'gpa'];
+            $res->update($fn['id'], $data);
+        }
 
         $act->addActivity(session('id'), 'GPA Calculation - AFTER EDITING MARKS -', 'GPA was Edited and Saved Successfully!');
 
