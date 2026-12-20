@@ -129,6 +129,12 @@ class Result extends Model
         return $mas;
     }
 
+    function subject($id)
+    {
+        $sub = new Subject();
+        return $sub->find($id);
+    }
+
     function mark($c, $std, $s)
     {
         $mark = new Result;

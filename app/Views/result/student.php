@@ -1,12 +1,16 @@
 <?= $this->extend('layouts/app') ?>
 <?= $this->section('content') ?>
 
+<?php if (session('role') == 'admin') : ?>
+    <div class="row mb-2">
+        <a href="<?= base_url('gpa/progress/' . $stu['id']) ?>" target="_blank" class="btn btn-teal btn-lg btn-block"><i class="ft ft-download"></i> | <?= lang('app.academicProgress') ?></a>
+    </div>
+<?php endif ?>
+
 <?php if ($res) : ?>
-    <?php if ($res[0]['course_status'] != 'gpa') : ?>
-        <div class="row">
-            <div class="col-12 mb-2">
-                <a href="<?= base_url('result/user/' . $stu['id'] . '/' . $class['id']) ?>" class="btn btn-lg btn-block btn-outline-info"><b><?= lang('app.thisYearMarks') ?></b></a>
-            </div>
+    <?php if ($res[0]['course_status'] != 'gpa' || $res[0]['final_status'] != 'gpa') : ?>
+        <div class="row mb-2">
+            <a href="<?= base_url('result/year/' . $stu['id'] . '/' . $class['id']) ?>" class="btn btn-lg btn-block btn-outline-info"><b><?= lang('app.thisYearMarks') ?></b></a>
         </div>
     <?php endif ?>
 <?php endif ?>
@@ -55,11 +59,7 @@
                     </div>
                     <div class="card-footer text-center">
                         <?php if ($ok) : ?>
-                            <?php if (session('role') != 'admin') : ?>
-                                <a href="<?= base_url('gpa/all/' . $stu['id'] . '/' . $sc['id']) ?>" target="_blank" class="btn btn-teal btn-lg btn-block round"><i class="ft ft-download"></i> | <?= lang('app.academicProgress') ?></a>
-                            <?php else : ?>
-                                <a href="<?= base_url('gpa/progress/' . $stu['id']) ?>" target="_blank" class="btn btn-teal btn-lg btn-block round"><i class="ft ft-download"></i> | <?= lang('app.academicProgress') ?></a>
-                            <?php endif ?>
+                            <a href="<?= base_url('gpa/all/' . $stu['id'] . '/' . $sc['id']) ?>" target="_blank" class="btn btn-teal btn-lg btn-block round"><i class="ft ft-download"></i> | <?= lang('app.academicProgress') ?></a>
                         <?php else : ?>
                             <span class="btn btn-outline-teal btn-lg btn-block round"><?= lang('app.academicProgress') ?></span>
                         <?php endif ?>
