@@ -278,7 +278,7 @@ return [
     'studentNotFound' => 'لا يوجد تسجيلات الطلاب! ابحث المشرف',
     'enterResults' => 'إضافة النتائج',
     'editResults' => 'تعديل النتيجة',
-    'registerResults' => 'تسجيل النتائج*',
+    'registerResults' => 'تسجيل النتائج',
     'doneResults' => 'تم إضافة النتيجة',
     'resultsOpenedSuccessfull' => 'تم افتتاح النتائج بنجاح',
     'resultsAlreadyOpened' => 'قد تم افتتاح النتائج، اتصل مع مدير أكديمي',

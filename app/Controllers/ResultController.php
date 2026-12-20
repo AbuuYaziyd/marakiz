@@ -516,6 +516,27 @@ class ResultController extends BaseController
         return view('result/student', $data);
     }
 
+    public function year($usr, $cls)
+    {
+        helper('form');
+
+        $res = new Result();
+        $user = new User();
+        $cl = new Course();
+
+        $class = $cl->find($cls);
+
+        $data['title'] = lang('app.results');
+        $data['results'] =  $res->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
+        $data['user'] = $user->find($usr);
+        $data['class'] = $class;
+        $data['r'] = $res;
+        $data['subjects'] = $res->select('subject_id')->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
+        // dd($data);
+
+        return view('result/year', $data);
+    }
+
     function teacher($teacher_id)
     {
         // dd($teacher_id);
@@ -618,111 +639,32 @@ class ResultController extends BaseController
         $class = $cl->find($cls);
         // $year = $yr->find();
 
-        $data['res'] =  $res->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
-        $data['user'] = $user->find($usr);
-        // $data['year'] = $year;
-        $data['class'] = $class;
-        $data['gpa'] = $gpa->where(['student_id' => $usr, 'course_id' => $cls])->first();
-        $data['grade'] = $grade->findAll();
-        // $data['sub'] = $sub->where('course_id', $cls)->findAll();
-        $data['sub'] = $res->select('subject_id')->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
-        $data['c'] = $cl;
-        $data['r'] = $res;
-        $data['g'] = $gpa;
+        // $data['res'] =  $res->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
+        // $data['user'] = $user->find($usr);
+        // // $data['year'] = $year;
+        // $data['class'] = $class;
+        // $data['gpa'] = $gpa->where(['student_id' => $usr, 'course_id' => $cls])->first();
+        // $data['grade'] = $grade->findAll();
+        // // $data['sub'] = $sub->where('course_id', $cls)->findAll();
+        // $data['sub'] = $res->select('subject_id')->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
+        // $data['c'] = $cl;
+        // $data['r'] = $res;
+        // $data['g'] = $gpa;
+        // $data['title'] = lang('app.results');
+        // dd($data);
+        $class = $cl->find($cls);
+
         $data['title'] = lang('app.results');
+        $data['results'] =  $res->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
+        $data['gpa'] = $gpa->where(['student_id' => $usr, 'course_id' => $cls])->first();
+        $data['user'] = $user->find($usr);
+        $data['class'] = $class;
+        $data['r'] = $res;
+        $data['subjects'] = $res->select('subject_id')->where(['course_id' => $cls, 'student_id' => $usr])->findAll();
         // dd($data);
 
         return view('result/user', $data);
+
+        return view('result/user', $data);
     }
-
-    // public function view()
-    // {
-    //     helper('form');
-
-    //     // dd($this->request->getVar());
-
-    //     $res = new Result();
-    //     $user = new User();
-    //     $acd = new Academy();
-
-    //     $year = $this->request->getVar('year');
-    //     $class = $this->request->getVar('course_id');
-
-    //     $acdmc = $acd->find($class);
-    //     $data['title'] = lang('app.results') . ' - ' . $acdmc['name'];
-    //     // $data['masomo'] = $clssub->where('classsubject.class_id', $class)
-    //     //                 ->orderBy('classsubject.subjectId', 'desc')
-    //     //                 ->join('subjects r', 'r.id=classsubject.subjectId')
-    //     //                 ->findAll();
-    //     $id1 =  $res->where(['year' => $year, 'class_id' => $class])
-    //         ->select('student_id')
-    //         ->orderBy('results.student_id', 'asc')
-    //         ->distinct()
-    //         ->findAll();
-
-    //     foreach ($id1 as $key => $dt) {
-    //         $data['class_id'] = $class;
-    //         $data['year'] = $year;
-    //         $usr = $user->find($dt);
-    //         $mrk = $res //->join('users u', 'results.student_id=u.id')
-    //             ->where(['year' => $year, 'class_id' => $class, 'student_id' => $dt])
-    //             ->orderBy('subject_id', 'desc')
-    //             ->findAll();
-    //         // if ($usr!=null) {
-    //         $data['marks'][] = [
-    //             'user' => $usr,
-    //             'marks' => $mrk
-    //         ];
-    //         // }
-    //     }
-    //     //   dd(($data));
-    //     return view('result/matokeo', $data);
-    // }
-
-    // public function overview($id)
-    // {
-    //     $year = new Year();
-    //     $gp = new Gpa();
-    //     $class = new Academy();
-    //     $act = new ActivityLog();
-
-    //     $sc = $class->find($id)['school_id'];
-    //     $y = $year->where('current', 1)->first()['id'];
-
-    //     $p = $gp->where(['school_id' => $sc, 'class_id' => $id, 'year_id' => $y])->orderBy('marks', 'desc')->findAll();
-    //     // dd($p);
-
-    //     foreach ($p as $key => $d) {
-    //         $dt = ['position' => $key + 1,];
-
-    //         $gp->update($d['id'], $dt);
-    //     }
-    //     // dd($dt);
-
-    //     $act->addActivity(session('id'), 'Overall Position Calculation', 'Position for second semester results was Assigned and Saved Successfully!');
-
-    //     return redirect()->to('result/final/show/' . $id . '/' . $y)->with('type', 'success')->with('text', lang('app.successfully'))->with('title', lang('app.done'));
-    // }
-
-    // public function finished($id, $yr)
-    // {
-    //     helper('form');
-
-    //     $gpa = new Gpa();
-    //     $sch = new School();
-    //     $cl = new Academy();
-    //     $year = new Year();
-
-    //     $class = $cl->find($id);
-
-    //     $data['title'] = lang('app.results') . ' - ' . $class['name'];
-    //     $data['gp'] = $gpa;
-    //     $data['class'] = $class;
-    //     $data['year'] = $year->find($yr);
-    //     $data['sch'] = $sch->find($class['school_id']);
-    //     $data['data'] = $gpa->where(['class_id' => $id, 'year_id' => $yr])->orderBy('position', 'ASC')->findAll();
-    //     // dd($data);
-
-    //     return view('result/finished', $data);
-    // }
 }
