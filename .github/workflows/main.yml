@@ -1,75 +1,82 @@
-name: 🚀 Upload website to CPanel
+name: Upload website to hosting
 
 on:
   push:
     branches:
       - main
 
+concurrency:
+  group: ftp-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  FTP-Deploy-Action:
-    name: FTP-Deploy-Action
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-
-      # Target 1
-      - name: Deploy to Directory 1
+      - name: Deploy maahadsunna
         uses: SamKirkland/FTP-Deploy-Action@4.3.3
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /maahadsunna.rf.gd//htdocs/
+          server-dir: /maahadsunna.rf.gd/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            *.md
 
-      # Target 2
-      - name: Deploy to Directory 2
+      - name: Deploy ibnulqayyim
         uses: SamKirkland/FTP-Deploy-Action@4.3.3
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /ibnulqayyim.rf.gd/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            *.md
 
-      # Target 3
-      - name: Deploy to Directory 3
+      - name: Deploy ikhlas
         uses: SamKirkland/FTP-Deploy-Action@4.3.3
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /ikhlas.rf.gd/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            *.md
 
-      # Target 4
-      # - name: Deploy to Directory 4
-      #   uses: SamKirkland/FTP-Deploy-Action@4.3.3
-      #   with:
-      #     server: ${{ secrets.FTP_SERVER }}
-      #     username: ${{ secrets.FTP_USERNAME_2 }}
-      #     password: ${{ secrets.FTP_PASSWORD_2 }}
-      #     server-dir: /markazomar.rf.gd/htdocs/
-
-      # Target 5
-      - name: Deploy to Directory 5
+      - name: Deploy maahadkengeja
         uses: SamKirkland/FTP-Deploy-Action@4.3.3
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME_2 }}
           password: ${{ secrets.FTP_PASSWORD_2 }}
           server-dir: /maahadkengeja.rf.gd/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            *.md
 
-      # # Target 6
-      - name: Deploy to Directory 6
+      - name: Deploy marakiz
         uses: SamKirkland/FTP-Deploy-Action@4.3.3
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME_2 }}
           password: ${{ secrets.FTP_PASSWORD_2 }}
           server-dir: /marakiz.rf.gd/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            *.md
